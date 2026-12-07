@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I tempi dell'indicativo – Collezione LearningApps</title>
+<style>
+  :root{
+    --bg:#f5f3ee; --card:#ffffff; --ink:#1f2933; --muted:#5f6b76; --line:#dcd8cf;
+    --accent:#2f5d8a; --accent-2:#e6eef6; --ok:#2e7d4f; --ok-bg:#e6f4ec; --ko:#b3261e; --ko-bg:#fbeaea;
+    --warn:#9a6700; --warn-bg:#fff4d6; --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--accent);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  header h1{margin:0;font-size:1.25rem}
+  header p{margin:2px 0 0;opacity:.85;font-size:.9rem}
+  header nav{display:flex;gap:8px}
+  main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px}
+  h2{margin:0 0 12px;font-size:1.2rem}
+  h3{margin:18px 0 8px;font-size:1.02rem}
+  label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+  input[type=text],input[type=password],input[type=number],input[type=url],select{
+    width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  input[type=number]{width:90px}
+  button{font:inherit;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;background:var(--accent);color:#fff;font-weight:600}
+  button.secondary{background:var(--accent-2);color:var(--accent)}
+  button.ok{background:var(--ok)}
+  button.ko{background:#fff;color:var(--ko);border:1px solid var(--ko)}
+  button.light{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:720px){.grid2{grid-template-columns:1fr}}
+  .hidden{display:none!important}
+  .muted{color:var(--muted);font-size:.9rem}
+  .msg{padding:10px 12px;border-radius:8px;margin-top:10px;font-size:.92rem}
+  .msg.err{background:var(--ko-bg);color:var(--ko)}
+  .msg.okm{background:var(--ok-bg);color:var(--ok)}
+  .msg.info{background:var(--accent-2);color:var(--accent)}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  th{background:#f0ede6}
+  .app-set td{vertical-align:middle}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:-1px}
+  .tab{background:#ebe7de;color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:9px 14px;font-weight:600}
+  .tab.active{background:var(--card);color:var(--accent)}
+  .tab .st{margin-left:6px}
+  .panel{border-radius:0 var(--radius) var(--radius) var(--radius)}
+  .obj{background:#faf9f6;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:.92rem;margin-bottom:12px}
+  .obj ul{margin:4px 0 0;padding-left:20px}
+  .frame-wrap{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .frame-wrap iframe{display:block;width:100%;height:560px;border:0}
+  .overlay{position:absolute;inset:0;background:rgba(31,41,51,.82);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15rem;padding:20px}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-2);color:var(--accent)}
+  .timer.low{background:var(--warn-bg);color:var(--warn)}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.82rem;font-weight:700}
+  .b-ok{background:var(--ok-bg);color:var(--ok)}
+  .b-ko{background:var(--ko-bg);color:var(--ko)}
+  .b-na{background:#eee;color:#555}
+  .placeholder{padding:40px 20px;text-align:center;color:var(--muted)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .linkbox{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem}
+  @media print{
+    header nav,.no-print{display:none!important}
+    body{background:#fff}
+    .card{border:0;padding:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 id="hdr-title">I tempi dell'indicativo</h1>
+    <p id="hdr-sub">Italiano · Collezione LearningApps a difficoltà crescente</p>
+  </div>
+  <nav class="no-print">
+    <button class="light" onclick="vai('home')">Home</button>
+    <button class="light" onclick="vai('docente-login')">Area docente</button>
+    <button class="light" onclick="vai('alunno-login')">Area alunno</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="grid2">
+      <div class="card">
+        <h2>Area alunno</h2>
+        <p>Inserisci i tuoi dati e svolgi gli esercizi. Alla fine premi <b>Report</b> per vedere i risultati.</p>
+        <button onclick="vai('alunno-login')">Inizia</button>
+      </div>
+      <div class="card">
+        <h2>Area docente</h2>
+        <p>Accesso con password. Qui si scelgono l'ordine degli esercizi e i timer.</p>
+        <button class="secondary" onclick="vai('docente-login')">Entra</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGIN DOCENTE -->
+  <section id="docente-login" class="hidden">
+    <div class="card" style="max-width:420px">
+      <h2>Area docente</h2>
+      <label for="pwd">Password</label>
+      <input type="password" id="pwd" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginDocente()">
+      <div class="actions"><button onclick="loginDocente()">Entra</button></div>
+      <div id="pwd-msg"></div>
+    </div>
+  </section>
+
+  <!-- AREA DOCENTE -->
+  <section id="docente" class="hidden">
+    <div class="card">
+      <h2>Impostazioni</h2>
+
+      <h3>Ordine degli esercizi</h3>
+      <label class="row" style="font-weight:400"><input type="radio" name="ordine" value="sequenziale"> In ordine: si passa all'esercizio successivo solo dopo aver risolto correttamente il precedente</label>
+      <label class="row" style="font-weight:400"><input type="radio" name="ordine" value="libero"> Libero: l'alunno può iniziare da qualsiasi esercizio</label>
+
+      <h3>Esercizi, link e timer</h3>
+      <p class="muted">Nel campo Link incolla il link dell'app oppure il codice di incorporamento (iframe) copiato da LearningApps. Il timer è facoltativo e si imposta per ogni app.</p>
+      <table class="app-set">
+        <thead><tr><th>Esercizio</th><th>Link LearningApps</th><th>Timer</th><th>Minuti</th></tr></thead>
+        <tbody id="set-body"></tbody>
+      </table>
+
+      <div class="actions">
+        <button onclick="salvaImpostazioni()">Salva impostazioni</button>
+        <button class="secondary" onclick="ripristina()">Ripristina valori iniziali</button>
+        <button class="secondary" onclick="esciDocente()">Esci</button>
+      </div>
+      <div id="set-msg"></div>
+    </div>
+
+    <div class="card">
+      <h2>Link per gli alunni</h2>
+      <p class="muted">Le impostazioni salvate valgono solo su questo dispositivo. Per applicarle agli alunni, invia questo link: contiene già ordine, timer e link degli esercizi.</p>
+      <textarea id="link-alunni" class="linkbox" rows="3" readonly></textarea>
+      <div class="actions"><button class="secondary" onclick="copiaLink()">Copia link</button></div>
+    </div>
+  </section>
+
+  <!-- LOGIN ALUNNO -->
+  <section id="alunno-login" class="hidden">
+    <div class="card" style="max-width:460px">
+      <h2>I tuoi dati</h2>
+      <label for="nome">Nome</label><input type="text" id="nome" autocomplete="given-name">
+      <label for="cognome">Cognome</label><input type="text" id="cognome" autocomplete="family-name">
+      <label for="classe">Classe</label><input type="text" id="classe" placeholder="es. 2B">
+      <div class="actions"><button onclick="iniziaAlunno()">Inizia gli esercizi</button></div>
+      <div id="al-msg"></div>
+      <p class="muted" id="modo-info"></p>
+    </div>
+  </section>
+
+  <!-- AREA ALUNNO -->
+  <section id="alunno" class="hidden">
+    <div class="row no-print" style="justify-content:space-between;margin-bottom:12px">
+      <div id="al-who" class="muted"></div>
+      <div class="row">
+        <button onclick="mostraReport()">Report</button>
+        <button class="secondary" onclick="nuovoAlunno()">Nuovo alunno</button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="card panel" id="panels"></div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="hidden">
+    <div class="card" id="report-body"></div>
+    <div class="actions no-print">
+      <button onclick="window.print()">Stampa / Salva PDF</button>
+      <button class="secondary" onclick="scaricaCSV()">Scarica CSV</button>
+      <button class="secondary" onclick="vai('alunno')">Torna agli esercizi</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* =========================================================================
+   CONFIGURAZIONE — modifica qui
+   - PASSWORD_DOCENTE: la password dell'area docente.
+   - url: link di ogni app LearningApps (oppure lasciali così e incollali
+     dall'area docente, poi usa il "Link per gli alunni").
+   ========================================================================= */
+const CONFIG = {
+  titolo: "I tempi dell'indicativo",
+  sottotitolo: "Italiano · Collezione LearningApps a difficoltà crescente",
+  PASSWORD_DOCENTE: "Verbi2026!",
+  ordinePredefinito: "sequenziale",          // "sequenziale" oppure "libero"
+  apps: [
+    {
+      titolo: "Livello 1 – Facile",
+      url: "https://learningapps.org/watch?v=pj5527k7n26",
+      timerMinuti: 0,                          // 0 = senza timer
+      obiettiviPrimari: ["Riconoscere il tempo dei verbi dell'indicativo: presente, passato prossimo, futuro semplice"],
+      obiettiviSecondari: ["Usare gli indicatori di tempo (oggi, ieri, domani) per collocare l'azione", "Leggere con attenzione la frase intera"]
+    },
+    {
+      titolo: "Livello 2 – Medio",
+      url: "https://learningapps.org/watch?v=ppea6mh5t26",
+      timerMinuti: 0,
+      obiettiviPrimari: ["Riconoscere il tempo dei verbi dell'indicativo, anche imperfetto e passato remoto"],
+      obiettiviSecondari: ["Distinguere tra loro i tempi del passato", "Capire che l'imperfetto indica un'azione abituale o che dura", "Collegare la grammatica a fatti storici"]
+    },
+    {
+      titolo: "Livello 3 – Difficile",
+      url: "https://learningapps.org/watch?v=p179bmyqa26",
+      timerMinuti: 0,
+      obiettiviPrimari: ["Riconoscere il tempo dei verbi dell'indicativo, anche trapassato prossimo e futuro anteriore"],
+      obiettiviSecondari: ["Riconoscere i tempi composti (ausiliare + participio)", "Riconoscere i verbi irregolari", "Lavorare senza indicatori di tempo"]
+    },
+    {
+      titolo: "Livello 4 – Esperto",
+      url: "https://learningapps.org/watch?v=prh2oqcgj26",
+      timerMinuti: 0,
+      obiettiviPrimari: ["Riconoscere tutti gli 8 tempi dell'indicativo in un testo"],
+      obiettiviSecondari: ["Capire i rapporti di prima e dopo tra le azioni (trapassato remoto, futuro anteriore)", "Comprendere un testo narrativo", "Mantenere l'attenzione su un testo lungo"]
+    }
+  ]
+};
+/* ========================================================================= */
+
+const STORE_KEY = "la-tempi-indicativo-impostazioni";
+let settings = caricaImpostazioni();
+let docenteOk = false;
+let stato = null;           // dati della sessione alunno
+let iframes = [];
+
+document.getElementById("hdr-title").textContent = CONFIG.titolo;
+document.getElementById("hdr-sub").textContent = CONFIG.sottotitolo;
+document.title = CONFIG.titolo + " – Collezione LearningApps";
+
+/* ---------- utilità ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtData(t){ return t ? new Date(t).toLocaleDateString("it-IT") : "—"; }
+function fmtOra(t){ return t ? new Date(t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"}) : "—"; }
+function fmtDurata(ms){
+  if (ms == null || ms < 0) return "—";
+  const s = Math.round(ms/1000), h = Math.floor(s/3600), m = Math.floor((s%3600)/60), r = s%60;
+  return (h ? h + " h " : "") + m + " min " + String(r).padStart(2,"0") + " s";
+}
+function fmtTimer(ms){ const s = Math.max(0, Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
+function msg(id, testo, tipo){ $(id).innerHTML = testo ? `<div class="msg ${tipo}">${esc(testo)}</div>` : ""; }
+
+function vai(sez){
+  if (sez === "docente" && !docenteOk) sez = "docente-login";
+  if (sez === "alunno" && !stato) sez = "alunno-login";
+  ["home","docente-login","docente","alunno-login","alunno","report"].forEach(s => $(s).classList.toggle("hidden", s !== sez));
+  if (sez === "alunno-login") $("modo-info").textContent = descrizioneModo();
+  window.scrollTo(0,0);
+}
+
+/* Accetta link, codice iframe o ID e restituisce l'URL da incorporare */
+function normalizzaUrl(x){
+  x = String(x || "").trim();
+  const m = x.match(/src\s*=\s*["']([^"']+)["']/i);
+  if (m) x = m[1];
+  if (/^\d+$/.test(x)) return "https://learningapps.org/watch?app=" + x;
+  if (/^p[a-z0-9]{6,}$/i.test(x)) return "https://learningapps.org/watch?v=" + x;
+  x = x.replace(/^http:\/\//i, "https://");
+  x = x.replace(/learningapps\.org\/display\?/i, "learningapps.org/watch?");
+  const v = x.match(/learningapps\.org\/view(\d+)/i);
+  if (v) return "https://learningapps.org/watch?app=" + v[1];
+  return x;
+}
+function urlValido(u){ return /^https:\/\//i.test(u) && !/INSERISCI/i.test(u); }
+
+/* ---------- impostazioni ---------- */
+function impostazioniIniziali(){
+  return {
+    ordine: CONFIG.ordinePredefinito,
+    apps: CONFIG.apps.map(a => ({ url: a.url, timerAttivo: a.timerMinuti > 0, minuti: a.timerMinuti > 0 ? a.timerMinuti : 5 }))
+  };
+}
+function unisci(base, o){
+  if (!o || typeof o !== "object") return base;
+  if (o.ordine === "sequenziale" || o.ordine === "libero") base.ordine = o.ordine;
+  if (Array.isArray(o.apps)) base.apps.forEach((a,i) => {
+    const n = o.apps[i]; if (!n) return;
+    if (typeof n.url === "string" && n.url.trim()) a.url = n.url;
+    if (typeof n.timerAttivo === "boolean") a.timerAttivo = n.timerAttivo;
+    if (Number(n.minuti) > 0) a.minuti = Math.min(180, Number(n.minuti));
+  });
+  return base;
+}
+function codifica(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function decodifica(s){
+  s = s.replace(/-/g,"+").replace(/_/g,"/"); while (s.length % 4) s += "=";
+  return JSON.parse(decodeURIComponent(escape(atob(s))));
+}
+function caricaImpostazioni(){
+  let s = impostazioniIniziali();
+  try { const ls = localStorage.getItem(STORE_KEY); if (ls) s = unisci(s, JSON.parse(ls)); } catch(e){}
+  try {
+    const h = location.hash.match(/cfg=([A-Za-z0-9_-]+)/);
+    if (h) s = unisci(s, decodifica(h[1]));
+  } catch(e){ console.warn("Link impostazioni non valido", e); }
+  return s;
+}
+function descrizioneModo(){
+  const t = settings.apps.filter(a => a.timerAttivo).length;
+  return (settings.ordine === "sequenziale" ? "Esercizi in ordine: ognuno si sblocca quando hai risolto il precedente." : "Puoi svolgere gli esercizi nell'ordine che preferisci.")
+    + (t ? " Alcuni esercizi hanno un tempo massimo." : "");
+}
+
+/* ---------- area docente ---------- */
+function loginDocente(){
+  if ($("pwd").value === CONFIG.PASSWORD_DOCENTE){
+    docenteOk = true; $("pwd").value = ""; msg("pwd-msg","");
+    disegnaImpostazioni(); vai("docente");
+  } else msg("pwd-msg","Password errata.","err");
+}
+function esciDocente(){ docenteOk = false; vai("home"); }
+
+function disegnaImpostazioni(){
+  document.querySelectorAll('input[name=ordine]').forEach(r => r.checked = (r.value === settings.ordine));
+  $("set-body").innerHTML = CONFIG.apps.map((a,i) => {
+    const s = settings.apps[i];
+    const u = /INSERISCI/i.test(s.url) ? "" : s.url;
+    return `<tr>
+      <td><b>${esc(a.titolo)}</b></td>
+      <td><input type="text" id="url-${i}" value="${esc(u)}" placeholder="https://learningapps.org/watch?app=..."></td>
+      <td><label class="row" style="font-weight:400;margin:0"><input type="checkbox" id="tim-${i}" ${s.timerAttivo ? "checked" : ""}> attivo</label></td>
+      <td><input type="number" id="min-${i}" min="1" max="180" value="${s.minuti}"></td>
+    </tr>`;
+  }).join("");
+  aggiornaLink();
+}
+function leggiForm(){
+  const ordine = (document.querySelector('input[name=ordine]:checked') || {}).value || "sequenziale";
+  return {
+    ordine,
+    apps: CONFIG.apps.map((a,i) => {
+      const raw = $("url-"+i).value.trim();
+      return { url: raw ? normalizzaUrl(raw) : CONFIG.apps[i].url, timerAttivo: $("tim-"+i).checked, minuti: Math.max(1, Math.min(180, parseInt($("min-"+i).value,10) || 5)) };
+    })
+  };
+}
+function salvaImpostazioni(){
+  settings = unisci(impostazioniIniziali(), leggiForm());
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch(e){}
+  disegnaImpostazioni();
+  const mancanti = settings.apps.filter(a => !urlValido(a.url)).length;
+  msg("set-msg", mancanti ? `Impostazioni salvate. Mancano ancora ${mancanti} link agli esercizi.` : "Impostazioni salvate.", mancanti ? "info" : "okm");
+}
+function ripristina(){
+  if (!confirm("Ripristinare i valori iniziali?")) return;
+  try { localStorage.removeItem(STORE_KEY); } catch(e){}
+  settings = impostazioniIniziali(); disegnaImpostazioni(); msg("set-msg","Valori iniziali ripristinati.","okm");
+}
+function aggiornaLink(){
+  const base = location.href.split("#")[0];
+  $("link-alunni").value = base + "#cfg=" + codifica(settings);
+}
+function copiaLink(){
+  const t = $("link-alunni"); t.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(
+    () => msg("set-msg","Link copiato.","okm"),
+    () => { document.execCommand("copy"); msg("set-msg","Link copiato.","okm"); });
+}
+
+/* ---------- area alunno ---------- */
+function iniziaAlunno(){
+  const nome = $("nome").value.trim(), cognome = $("cognome").value.trim(), classe = $("classe").value.trim();
+  if (!nome || !cognome || !classe){ msg("al-msg","Compila nome, cognome e classe.","err"); return; }
+  msg("al-msg","");
+  stato = {
+    nome, cognome, classe, inizio: Date.now(),
+    ordine: settings.ordine,
+    apps: settings.apps.map(s => ({ url: normalizzaUrl(s.url), timerAttivo: s.timerAttivo, minuti: s.minuti,
+      inizio: null, fine: null, esito: null, rilevazione: "", tentativi: 0, scadenza: null }))
+  };
+  $("al-who").textContent = `${cognome} ${nome} · classe ${classe}`;
+  costruisciPannelli();
+  vai("alunno");
+  apriApp(primaDisponibile());
+}
+function nuovoAlunno(){
+  if (stato && !confirm("Iniziare con un nuovo alunno? I dati attuali andranno persi se non hai salvato il report.")) return;
+  stato = null; iframes = [];
+  ["nome","cognome","classe"].forEach(id => $(id).value = "");
+  $("tabs").innerHTML = ""; $("panels").innerHTML = "";
+  vai("alunno-login");
+}
+function sbloccata(i){
+  if (stato.ordine !== "sequenziale" || i === 0) return true;
+  return stato.apps[i-1].esito === "superato";
+}
+function primaDisponibile(){
+  for (let i = 0; i < stato.apps.length; i++) if (sbloccata(i) && !stato.apps[i].esito) return i;
+  return 0;
+}
+function iconaEsito(a){
+  if (a.esito === "superato") return "✔";
+  if (a.esito) return "✖";
+  return a.inizio ? "…" : "";
+}
+function disegnaTab(){
+  $("tabs").innerHTML = CONFIG.apps.map((a,i) => {
+    const ok = sbloccata(i);
+    return `<button class="tab ${i === corrente ? "active" : ""}" ${ok ? "" : 'disabled title="Risolvi prima l’esercizio precedente"'} onclick="apriApp(${i})">
+      ${ok ? "" : "🔒 "}${esc(a.titolo)}<span class="st">${iconaEsito(stato.apps[i])}</span></button>`;
+  }).join("");
+}
+let corrente = 0;
+
+function costruisciPannelli(){
+  iframes = [];
+  $("panels").innerHTML = CONFIG.apps.map((a,i) => {
+    const s = stato.apps[i];
+    const frame = urlValido(s.url)
+      ? `<div class="frame-wrap"><iframe id="fr-${i}" data-src="${esc(s.url)}" allowfullscreen title="${esc(a.titolo)}"></iframe><div class="overlay hidden" id="ov-${i}"></div></div>`
+      : `<div class="frame-wrap"><div class="placeholder">Esercizio non ancora collegato.<br>Il docente deve inserire il link nell'area docente.</div></div>`;
+    return `<div id="pan-${i}" class="hidden">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h2 style="margin:0">${esc(a.titolo)}</h2>
+        <span class="timer ${s.timerAttivo ? "" : "hidden"}" id="tm-${i}">--:--</span>
+      </div>
+      <div class="obj"><b>Obiettivi primari</b><ul>${a.obiettiviPrimari.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>
+        <b>Obiettivi secondari</b><ul>${a.obiettiviSecondari.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>
+      ${frame}
+      <div class="actions no-print" id="act-${i}">
+        <button class="ok" onclick="dichiaraRisolto(${i})">✔ Ho risolto correttamente</button>
+        <button class="secondary" onclick="riprova(${i})">↻ Ricomincia l'esercizio</button>
+        <button class="ko" onclick="rinuncia(${i})">Non ci riesco: chiudi l'esercizio</button>
+      </div>
+      <div id="es-${i}"></div>
+    </div>`;
+  }).join("");
+  CONFIG.apps.forEach((a,i) => iframes[i] = $("fr-"+i));
+}
+
+function apriApp(i){
+  if (!stato || !sbloccata(i)) return;
+  corrente = i;
+  CONFIG.apps.forEach((a,k) => $("pan-"+k).classList.toggle("hidden", k !== i));
+  const s = stato.apps[i];
+  if (!s.inizio){
+    s.inizio = Date.now(); s.tentativi = 1;
+    if (s.timerAttivo) s.scadenza = s.inizio + s.minuti * 60000;
+  }
+  const f = iframes[i];
+  if (f && !f.getAttribute("src")) f.setAttribute("src", f.dataset.src);
+  disegnaTab(); aggiornaPannello(i); tick();
+}
+
+function chiudiApp(i, esito, rilevazione, fine){
+  const s = stato.apps[i];
+  if (s.esito) return;
+  s.esito = esito; s.rilevazione = rilevazione; s.fine = fine || Date.now();
+  aggiornaPannello(i); disegnaTab();
+}
+function aggiornaPannello(i){
+  const s = stato.apps[i], ov = $("ov-"+i), act = $("act-"+i);
+  let html = "";
+  if (s.esito === "superato"){
+    const next = i + 1 < CONFIG.apps.length ? `<button onclick="apriApp(${i+1})">Vai all'esercizio successivo →</button>` : `<button onclick="mostraReport()">Vedi il report</button>`;
+    html = `<div class="msg okm">Esercizio superato in ${fmtDurata(s.fine - s.inizio)}. ${next}</div>`;
+  } else if (s.esito === "tempo scaduto"){
+    html = `<div class="msg err">Tempo scaduto. L'esercizio è chiuso.</div>`;
+  } else if (s.esito === "non superato"){
+    html = `<div class="msg err">Esercizio chiuso senza risolverlo.</div>`;
+  }
+  $("es-"+i).innerHTML = html;
+  if (act) act.classList.toggle("hidden", !!s.esito);
+  if (ov){
+    const chiuso = s.esito && s.esito !== "superato";
+    ov.classList.toggle("hidden", !chiuso);
+    ov.textContent = s.esito === "tempo scaduto" ? "⏱ Tempo scaduto" : "Esercizio chiuso";
+  }
+}
+function dichiaraRisolto(i){
+  if (!confirm("Confermi di aver risolto TUTTO l'esercizio senza errori? LearningApps mostra tutte le risposte in verde quando è corretto.")) return;
+  chiudiApp(i, "superato", "dichiarato dall'alunno");
+}
+function riprova(i){
+  const s = stato.apps[i]; if (s.esito) return;
+  s.tentativi++;
+  const f = iframes[i]; if (f) f.setAttribute("src", f.dataset.src);
+}
+function rinuncia(i){
+  if (!confirm("Vuoi davvero chiudere questo esercizio? Risulterà non superato.")) return;
+  chiudiApp(i, "non superato", "chiuso dall'alunno");
+}
+
+/* Rilevamento automatico: le app LearningApps inviano alla pagina che le
+   contiene il messaggio "AppSolved|<id app>|..." quando vengono risolte
+   correttamente. L'esercizio viene quindi segnato come superato da solo. */
+function idApp(u){ const m = String(u||"").match(/[?&](?:v|id|app)=([A-Za-z0-9]+)/); return m ? m[1] : ""; }
+window.addEventListener("message", e => {
+  if (!stato) return;
+  let host = ""; try { host = new URL(e.origin).hostname; } catch(_){ return; }
+  if (!/(^|\.)learningapps\.org$/i.test(host)) return;
+  if (typeof e.data !== "string") return;
+  const parti = e.data.split("|");
+  if (parti[0] !== "AppSolved") return;
+  let i = stato.apps.findIndex(s => idApp(s.url) && idApp(s.url) === parti[1]);
+  if (i < 0) i = iframes.findIndex(f => {
+    if (!f) return false;
+    try { if (f.contentWindow === e.source) return true;
+          for (let k = 0; k < f.contentWindow.frames.length; k++) if (f.contentWindow.frames[k] === e.source) return true; } catch(_){}
+    return false;
+  });
+  if (i >= 0) chiudiApp(i, "superato", "rilevato automaticamente da LearningApps");
+});
+
+/* Timer */
+function tick(){
+  if (!stato) return;
+  const now = Date.now();
+  stato.apps.forEach((s,i) => {
+    const el = $("tm-"+i); if (!el || !s.timerAttivo) return;
+    if (!s.inizio){ el.textContent = fmtTimer(s.minuti*60000); return; }
+    if (s.esito){ el.textContent = s.esito === "superato" ? "✔ " + fmtTimer(s.scadenza - s.fine) : "00:00"; el.classList.remove("low"); return; }
+    const rest = s.scadenza - now;
+    el.textContent = "⏱ " + fmtTimer(rest);
+    el.classList.toggle("low", rest < 60000);
+    if (rest <= 0) chiudiApp(i, "tempo scaduto", "timer", s.scadenza);
+  });
+}
+setInterval(tick, 1000);
+
+/* ---------- report ---------- */
+function righeReport(){
+  const now = Date.now();
+  return CONFIG.apps.map((a,i) => {
+    const s = stato.apps[i];
+    const fine = s.fine || (s.inizio ? now : null);
+    const esito = s.esito || (s.inizio ? "in corso / non completato" : "non svolto");
+    return {
+      titolo: a.titolo, primari: a.obiettiviPrimari, secondari: a.obiettiviSecondari,
+      data: fmtData(s.inizio), inizio: fmtOra(s.inizio), fine: s.fine ? fmtOra(s.fine) : "—",
+      durata: s.inizio ? fmtDurata(fine - s.inizio) : "—",
+      timer: s.timerAttivo ? s.minuti + " min" : "no",
+      tentativi: s.tentativi, esito, superato: s.esito === "superato",
+      rilevazione: s.rilevazione || "—"
+    };
+  });
+}
+function mostraReport(){
+  if (!stato) return;
+  const r = righeReport(), sup = r.filter(x => x.superato).length;
+  const tot = Date.now() - stato.inizio;
+  $("report-body").innerHTML = `
+    <h2>Report – ${esc(CONFIG.titolo)}</h2>
+    <table style="margin-bottom:16px">
+      <tr><th style="width:200px">Alunno</th><td>${esc(stato.cognome)} ${esc(stato.nome)}</td></tr>
+      <tr><th>Classe</th><td>${esc(stato.classe)}</td></tr>
+      <tr><th>Data</th><td>${fmtData(stato.inizio)}</td></tr>
+      <tr><th>Sessione</th><td>dalle ${fmtOra(stato.inizio)} alle ${fmtOra(Date.now())} (${fmtDurata(tot)})</td></tr>
+      <tr><th>Modalità</th><td>${stato.ordine === "sequenziale" ? "In ordine (sblocco dopo esercizio superato)" : "Ordine libero"}</td></tr>
+      <tr><th>Risultato</th><td><b>${sup} esercizi superati su ${r.length}</b></td></tr>
+    </table>
+    ${r.map(x => `
+      <h3>${esc(x.titolo)} <span class="badge ${x.superato ? "b-ok" : (x.esito === "non svolto" ? "b-na" : "b-ko")}">${esc(x.esito)}</span></h3>
+      <table>
+        <tr><th style="width:200px">Obiettivi primari</th><td>${x.primari.map(esc).join("<br>")}</td><td style="width:150px">${x.superato ? "✔ raggiunti" : "✖ non raggiunti"}</td></tr>
+        <tr><th>Obiettivi secondari</th><td>${x.secondari.map(esc).join("<br>")}</td><td>${x.superato ? "✔ raggiunti" : "✖ non raggiunti"}</td></tr>
+        <tr><th>Data</th><td colspan="2">${x.data}</td></tr>
+        <tr><th>Inizio – fine</th><td colspan="2">${x.inizio} – ${x.fine}</td></tr>
+        <tr><th>Durata</th><td colspan="2">${x.durata}</td></tr>
+        <tr><th>Timer</th><td colspan="2">${x.timer}</td></tr>
+        <tr><th>Tentativi</th><td colspan="2">${x.tentativi}</td></tr>
+        <tr><th>Come è stato rilevato l'esito</th><td colspan="2">${esc(x.rilevazione)}</td></tr>
+      </table>`).join("")}
+    <p class="muted">Report generato il ${fmtData(Date.now())} alle ${fmtOra(Date.now())}.</p>`;
+  vai("report");
+}
+function scaricaCSV(){
+  const r = righeReport();
+  const q = v => '"' + String(v).replace(/"/g,'""') + '"';
+  const head = ["Cognome","Nome","Classe","Esercizio","Obiettivi primari","Obiettivi secondari","Data","Inizio","Fine","Durata","Timer","Tentativi","Esito","Obiettivi raggiunti","Rilevazione"];
+  const rows = r.map(x => [stato.cognome, stato.nome, stato.classe, x.titolo, x.primari.join(" | "), x.secondari.join(" | "),
+    x.data, x.inizio, x.fine, x.durata, x.timer, x.tentativi, x.esito, x.superato ? "sì" : "no", x.rilevazione]);
+  const csv = "﻿" + [head, ...rows].map(l => l.map(q).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  a.download = `report_${stato.classe}_${stato.cognome}_${stato.nome}.csv`.replace(/[^\w.\-]+/g,"_");
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+window.addEventListener("beforeunload", e => { if (stato){ e.preventDefault(); e.returnValue = ""; } });
+
+/* Avvio: se si arriva dal link per gli alunni, si apre direttamente l'area alunno */
+if (/cfg=/.test(location.hash)) vai("alunno-login"); else vai("home");
+</script>
+</body>
+</html>
